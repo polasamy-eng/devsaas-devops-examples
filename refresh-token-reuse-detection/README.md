@@ -1,6 +1,6 @@
 # Refresh Token Reuse Detection with Redis
 
-Companion code for **[Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/detect-refresh-token-reuse-redis)** on devsaas.dev.
+Companion code for **[Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/refresh-token-reuse-detection)** on devsaas.dev.
 
 Refresh token rotation means every time a refresh token is used, it's invalidated and a new one is issued. The hard part is: **what happens if someone uses an already-rotated (old) refresh token?** That's a strong signal the token was stolen — the legitimate client already moved to the newer token, so a request with the old one means someone else has a copy.
 
