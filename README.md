@@ -9,7 +9,7 @@ Each article on DevSaaS walks through *why* a problem happens and how to reason 
 | Folder | Article | What it demonstrates |
 |---|---|---|
 | [`jwt-revocation-redis/`](./jwt-revocation-redis) | [Revoke a JWT Before It Expires](https://devsaas.dev/blog/revoke-jwt-before-expiration) | Redis-backed token blacklist with automatic TTL cleanup |
-| [`refresh-token-reuse-detection/`](./refresh-token-reuse-detection) | [Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/detect-refresh-token-reuse-redis) | Redis-backed token family rotation and reuse detection |
+| [`refresh-token-reuse-detection/`](./refresh-token-reuse-detection) | [Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/refresh-token-reuse-detection) | Redis-backed token family rotation and reuse detection |
 | [`kubernetes-hpa-scaling-demo/`](./kubernetes-hpa-scaling-demo) | [Kubernetes HPA Not Scaling Down](https://devsaas.dev/blog/kubernetes-hpa-not-scaling-down) | Reproducing and fixing the scale-down stabilization window issue |
 
 ## Running any example
@@ -50,4 +50,4 @@ Full write-ups, troubleshooting guides, and architecture breakdowns: **[devsaas.
 Write-ups for the two security examples:
 
 - [How to revoke a JWT before it expires](https://devsaas.dev/blog/revoke-jwt-before-expiration)
-- [Refresh token reuse detection without storing all tokens](https://devsaas.dev/blog/detect-refresh-token-reuse-redis)
+- [Refresh token reuse detection without storing all tokens](https://devsaas.dev/blog/refresh-token-reuse-detection)
