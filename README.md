@@ -44,3 +44,10 @@ MIT — use it, fork it, adapt it to your own stack.
 ## More
 
 Full write-ups, troubleshooting guides, and architecture breakdowns: **[devsaas.dev/blog](https://devsaas.dev/blog)**
+
+## Companion guides
+
+Write-ups for the two security examples:
+
+- [How to revoke a JWT before it expires](https://devsaas.dev/blog/revoke-jwt-before-expiration)
+- [Refresh token reuse detection without storing all tokens](https://devsaas.dev/blog/detect-refresh-token-reuse-redis)
