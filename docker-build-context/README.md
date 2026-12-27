@@ -14,7 +14,7 @@ Docker sends the whole build context to the daemon before the first instruction 
 
 ```bash
 # 1. create the bloat
-./make-bloat.sh
+bash make-bloat.sh
 
 # 2. build with the .dockerignore in place (fast, small context)
 docker build --progress=plain -t ctx-demo . 2>&1 | grep -i context
@@ -48,7 +48,7 @@ That ranks everything in the folder by size, including dotfiles. In this example
 ## Clean up
 
 ```bash
-./make-bloat.sh clean
+bash make-bloat.sh clean
 ```
 
 ## The part people miss
