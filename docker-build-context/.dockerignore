@@ -1,0 +1,6 @@
+node_modules/
+logs/
+.cache/
+.git/
+*.log
+*.tar.gz
