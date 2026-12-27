@@ -11,6 +11,7 @@ Each article on DevSaaS walks through *why* a problem happens and how to reason 
 | [`jwt-revocation-redis/`](./jwt-revocation-redis) | [Revoke a JWT Before It Expires](https://devsaas.dev/blog/revoke-jwt-before-expiration) | Redis-backed token blacklist with automatic TTL cleanup |
 | [`refresh-token-reuse-detection/`](./refresh-token-reuse-detection) | [Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/refresh-token-reuse-detection) | Redis-backed token family rotation and reuse detection |
 | [`kubernetes-hpa-scaling-demo/`](./kubernetes-hpa-scaling-demo) | [Kubernetes HPA Not Scaling Down](https://devsaas.dev/blog/kubernetes-hpa-not-scaling-down) | Reproducing and fixing the scale-down stabilization window issue |
+| [`docker-build-context/`](./docker-build-context) | [Docker Build Stuck at Sending Build Context](https://devsaas.dev/blog/docker-build-stuck-sending-build-context) | Measuring a bloated build context and shrinking it with a targeted `.dockerignore` |
 
 ## Running any example
 
@@ -31,10 +32,11 @@ Most "JWT tutorial" code online either skips revocation entirely or hand-waves t
 
 ## Stack
 
-- Node.js 20+
-- Express
+- Node.js 20+ and Express, for the JWT and refresh-token examples
 - Redis 7 (via `ioredis`)
-- Docker Compose for local Redis
+- Docker Compose for the local Redis service
+- Kubernetes 1.20+ and `kubectl` for the HPA example, plain YAML with no cluster tooling
+- The Docker CLI for the build-context example, no services needed
 
 ## License
 
