@@ -1,0 +1,11 @@
+{
+  "name": "github-actions-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Node project used to demonstrate a GitHub Actions pipeline and the two cache mistakes that break it",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  }
+}
