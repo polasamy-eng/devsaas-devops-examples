@@ -12,6 +12,10 @@ Each article on DevSaaS walks through *why* a problem happens and how to reason 
 | [`refresh-token-reuse-detection/`](./refresh-token-reuse-detection) | [Detecting Refresh Token Reuse with Redis](https://devsaas.dev/blog/refresh-token-reuse-detection) | Redis-backed token family rotation and reuse detection |
 | [`kubernetes-hpa-scaling-demo/`](./kubernetes-hpa-scaling-demo) | [Kubernetes HPA Not Scaling Down](https://devsaas.dev/blog/kubernetes-hpa-not-scaling-down) | Reproducing and fixing the scale-down stabilization window issue |
 | [`docker-build-context/`](./docker-build-context) | [Docker Build Stuck at Sending Build Context](https://devsaas.dev/blog/docker-build-stuck-sending-build-context) | Measuring a bloated build context and shrinking it with a targeted `.dockerignore` |
+| [`rabbitmq-unacked-messages/`](./rabbitmq-unacked-messages) | [RabbitMQ Unacked Messages With No Consumers](https://devsaas.dev/blog/rabbitmq-unacked-messages-no-consumers) | Reproducing unacked messages held by a cancelled consumer, then requeueing them |
+| [`github-actions-pipeline/`](./github-actions-pipeline) | [GitHub Actions CI/CD Pipeline](https://devsaas.dev/blog/github-actions-ci-cd-pipeline) | A cache that survives a lockfile change, and the two cache mistakes that break it |
+| [`nodejs-memory-leak-detection/`](./nodejs-memory-leak-detection) | [Node.js Memory Leak in Production](https://devsaas.dev/blog/node-js-memory-leak-detection-production) | A listener and cache leak you can watch grow, and the same app with both removed |
+| [`force-delete-kubernetes-pod/`](./force-delete-kubernetes-pod) | [Force Delete a Stuck Kubernetes Pod](https://devsaas.dev/blog/force-delete-kubernetes-pod) | Deciding when a force delete is safe, with a read-only check script |
 
 ## Running any example
 
@@ -28,14 +32,16 @@ Every example folder has its own README with the exact endpoints to hit and what
 
 ## Why this repo exists
 
-Most "JWT tutorial" code online either skips revocation entirely or hand-waves the storage layer. These examples show the actual Redis data structures, TTL strategy, and edge cases (clock skew, race conditions on logout, token family invalidation) that the DevSaaS articles discuss in depth.
+Most troubleshooting code online is a snippet without a reproduction. These examples are the opposite: each one creates the failure, shows the number or log line that identifies it, and then applies the fix, so you can see the before and after on your own machine instead of trusting a blog post. Every folder says what was actually run and what was only syntax-checked.
 
 ## Stack
 
 - Node.js 20+ and Express, for the JWT and refresh-token examples
+- Node.js 20+ with no dependencies for the memory-leak example
 - Redis 7 (via `ioredis`)
-- Docker Compose for the local Redis service
-- Kubernetes 1.20+ and `kubectl` for the HPA example, plain YAML with no cluster tooling
+- RabbitMQ 4 with the management plugin, via Docker Compose
+- GitHub Actions for the pipeline example
+- Kubernetes 1.20+ and `kubectl`, with `kind` for the pod examples, plain YAML with no cluster tooling
 - The Docker CLI for the build-context example, no services needed
 
 ## License
