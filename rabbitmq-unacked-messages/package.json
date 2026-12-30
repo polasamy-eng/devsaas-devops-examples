@@ -1,0 +1,15 @@
+{
+  "name": "rabbitmq-unacked-messages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproduce unacked messages held by a cancelled consumer and requeue them",
+  "scripts": {
+    "produce": "node producer.js",
+    "consume-cancel": "node consumer-cancel.js",
+    "diagnose": "node diagnose.js",
+    "fix": "node fix.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4"
+  }
+}
