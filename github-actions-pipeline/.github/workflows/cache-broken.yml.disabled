@@ -1,0 +1,30 @@
+# Teaching example, disabled on purpose: the ".disabled" suffix keeps GitHub from
+# running it. Rename to cache-broken.yml to watch it fail to restore anything.
+#
+# Two mistakes, both common:
+#   1. the cache key has no lockfile hash, so every dependency change restores a
+#      stale cache instead of missing it
+#   2. the save step only runs on success, so a failing branch never caches at all
+name: CI (broken cache)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Restore npm cache (no lockfile hash)
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}
+
+      - run: npm ci
+      - run: npm test
