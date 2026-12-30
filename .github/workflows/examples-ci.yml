@@ -1,0 +1,48 @@
+# GitHub only runs workflows that live in .github/workflows at the repository root,
+# so this is the copy that actually runs. The example folder has its own copy to
+# show the same pipeline as part of the example:
+#   github-actions-pipeline/.github/workflows/ci.yml
+name: Examples CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: examples-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  github-actions-pipeline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: github-actions-pipeline
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Restore npm cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-node${{ matrix.node }}-${{ hashFiles('github-actions-pipeline/package-lock.json') }}
+          restore-keys: |
+            npm-${{ runner.os }}-node${{ matrix.node }}-
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
