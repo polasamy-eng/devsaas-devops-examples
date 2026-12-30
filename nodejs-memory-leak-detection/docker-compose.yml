@@ -1,0 +1,11 @@
+services:
+  leaky:
+    build: .
+    ports:
+      - "3000:3000"
+      - "9229:9229"
+  fixed:
+    build: .
+    command: ["node", "fixed/app.js"]
+    ports:
+      - "3001:3000"
