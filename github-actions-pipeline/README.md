@@ -56,4 +56,6 @@ Node 20 or newer. There are no runtime dependencies, so `npm ci` is fast and the
 
 ## Verified
 
-`npm ci`, `npm test` (4 passing) and `npm run build` were run locally on Node 22.23.5, and both workflow files parse as YAML. The workflows themselves are proven by the Actions runs on this repository, which is the only way to test a workflow for real.
+`npm ci`, `npm test` (4 passing) and `npm run build` were run locally on Node 22.23.5, and both workflow files parse as YAML.
+
+One thing worth knowing before you copy this: GitHub only runs workflow files that live in `.github/workflows` at the **repository root**, so the copy inside this example folder is documentation, not something Actions picks up. The root of this repo has `.github/workflows/examples-ci.yml`, which runs the same steps against this folder with `working-directory`, and that is the copy whose green tick you can see in the Actions tab.
